@@ -34,6 +34,8 @@ public class fullConfigExport
     private static ArrayList alertsArray = new ArrayList();
     //ArrayLists added in version 2.2.3 /\/\
 
+    private static int warningCount = 0;
+    
     public static String exportChannelGroups(String host) throws SQLException, FileNotFoundException
     {
     	applicationWindow.setIfBackupWasRun();
@@ -573,6 +575,8 @@ public class fullConfigExport
                 System.out.println(sqlExcept);
                 logCommands.exportDevLogItem(sqlExcept.toString());
             }
+            versionInfo = oldMirthVersionChecker(versionInfo);
+            
             versionInfo = "\""+versionInfo+"\"";
         }
         catch (Exception e) 
@@ -612,6 +616,45 @@ public class fullConfigExport
             System.out.println("==== " + e.toString() + " ====");
         }
         return versionInfo;
+    }
+    
+    public static String oldMirthVersionChecker(String mirthVersion)
+    {
+    	//Added in 2.2.10
+    	//Ran into an issue where Mirth versions <3.0.1 return 7, 8, 9, or 10 in SCHEMA_INFO rather than the actual Mirth value
+    	//The value will be taken and translated to the proper value
+    	System.out.println("Mirth Version Detected: '" + mirthVersion + "'");    	
+    	if (!mirthVersion.contains("."))
+    	{
+    		System.out.println("Old Mirth Version Detected. Swapping value.");
+    		warningCount++;
+    		if(mirthVersion.equals("7"))
+    		{
+    			mirthVersion = "2.0.0";
+    		}
+    		if(mirthVersion.equals("8"))
+    		{
+    			mirthVersion = "2.1.0";
+    		}
+    		if(mirthVersion.equals("9"))
+    		{
+    			mirthVersion = "2.2.0";
+    		}
+    		if(mirthVersion.equals("10"))
+    		{
+    			mirthVersion = "3.0.0";
+    		}
+    		
+    		if(warningCount >=3)
+    		{
+    			System.out.println("Sending Warning Message");
+    			applicationWindow.displayOldMirthWarning(warningCount, mirthVersion);
+    			warningCount = 0;
+    		}
+    	}
+    	System.out.println("Mirth Version Used: '" + mirthVersion + "'");
+    	
+    	return mirthVersion;
     }
 
     public static String exportAlerts(String host) throws SQLException

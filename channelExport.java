@@ -685,7 +685,8 @@ public class channelExport
     	String mirthVersion = fullConfigExport.getMirthVersion(host).replace("\"", "");
     	String[] splitVersion = mirthVersion.split("\\.");
     	
-    	if(Integer.parseInt(splitVersion[0]) > 3 || Integer.parseInt(splitVersion[0]) >= 3 && Integer.parseInt(splitVersion[1]) >= 6 && Integer.parseInt(splitVersion[2]) >= 1)
+    	//bug fix in 2.2.10 - if(Integer.parseInt(splitVersion[0]) > 3 || Integer.parseInt(splitVersion[0]) >= 3 && Integer.parseInt(splitVersion[1]) >= 6 && Integer.parseInt(splitVersion[2]) >= 1)
+    	if(Integer.parseInt(splitVersion[0]) > 3 || Integer.parseInt(splitVersion[0]) >= 3 && Integer.parseInt(splitVersion[1]) > 6 || Integer.parseInt(splitVersion[0]) >= 3 && Integer.parseInt(splitVersion[1]) >= 6 && Integer.parseInt(splitVersion[2]) >= 1)
     	{
     		System.out.println("I am greater than/equal to Mirth version 3.6.1");
     		logCommands.exportDevLogItem("I am greater than/equal to Mirth version 3.6.1");

@@ -343,7 +343,7 @@ public class applicationWindow extends JFrame implements ActionListener
         @Override
         public void actionPerformed(ActionEvent e)
         {
-        	JOptionPane.showMessageDialog(labelVersion, "==========================M.C.C.==========================\nMCC (Mirth Configuration Creator)\nProgrammed by Caleb Meyers\n\nMascot: Octopus 'Cam', have you 'Checked Access to Mirth'?\nRun a Cam on affected client's databases\n\nMCC provides multiple recovery options\nJAVA Version: 8+\nOS: Tested Windows 7+\nMirth: Tested Version 3.1+");
+        	JOptionPane.showMessageDialog(labelVersion, "==========================M.C.C.==========================\nMCC (Mirth Configuration Creator)\nProgrammed by Caleb Meyers\n\nMascot: Octopus 'Cam', have you 'Checked Access to Mirth'?\nRun a Cam on affected client's databases\n\nMCC provides multiple recovery options\nJAVA Version: 8+\nOS: Tested Windows XP+\nMirth: Tested Version 3.0.1+");
         }
     }
 
@@ -2760,4 +2760,15 @@ public class applicationWindow extends JFrame implements ActionListener
         Main.deleteBuildingBlockFiles(); //RE-ENABLE ME: 
         logCommands.exportToLog("Full configuration exported to: " + Main.getBackupFolder() +"fullMirthExport");
     }
+
+    
+    
+	public static void displayOldMirthWarning(int warningCount, String mirthVersion) 
+	{
+	    if(warningCount >= 3)
+	    {
+	    	JOptionPane.showMessageDialog(labelVersion, "WARNING! PLEASE READ BEFORE PROCEEDING:\nMirth Version " + mirthVersion + " detected!\n\nMCC only exports data on versions 3.0.1 and higher (3.0.0 MIGHT export, but hasn't been tested).\nThis is due to versions <3.0.0 having different table structures that are not compatible with MCC.\n\nPlease either:\n\n1. Use a legacy tool (such as Merby)\n2. Export the client's database and use a 3rd party tool (like DBeaver) to gather data.\n\nNOTE: Functionality such as CHECK UN, RESET UN & PW, REPAIR CORRUPT DB\nare still able to run as they're not version specific functions.", "OLD MIRTH VERSION DETECTED" , JOptionPane.WARNING_MESSAGE);
+	    	logCommands.exportToLog("WARNING!: Unable to export data due to the Mirth version being too old.");
+	    }    	
+	}
 }
