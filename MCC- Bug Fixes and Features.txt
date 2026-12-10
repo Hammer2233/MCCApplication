@@ -2,7 +2,7 @@
 MCC (Mirth Configuration Creator)
 Programmed By: Caleb Meyers
 Current Version: 2.2.10
-Last Update: 11/12/26
+Last Update: 12/10/26
 =================================
 
 Version 2.1.0:
@@ -87,3 +87,4 @@ Version 2.2.10:
 -Added new database corruption detection error to prompt the user to run a "REPAIR CORRUPT DB"
 -After downgrading the SFTP Restart channel to version 3.6.1, fixed bug where the "SFTP Restart Channel" generation logic was wrongly excluding Mirth versions >3.6.1 but <4.0.0 due to the 3rd version digit being <1. Example was version 3.12.0. Since the 0 isn't >1, it was failing. Added a 3 part check (1. Is version 4.x, 2. is version 3.7 or greater, 3. is version 3.6.1 or higher)
 -Added alerts to prompt the users to attempt different recovery methods if a Mirth version <=3.0.0 is detected by MCC
+-Fixed bug where Mirth version wasn't being taken into account for versions <3.5.1, thus generating a rogue closing exportData tag in the exported XML files that then was causing an improper file format
