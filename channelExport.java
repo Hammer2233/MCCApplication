@@ -267,13 +267,15 @@ public class channelExport
        {
            e.printStackTrace();
            
+           System.out.println(e);
+           
            if(e.toString().contains("Database") && e.toString().contains("not found"))
            {
-           	Main.configPathReader();
+           		Main.configPathReader();
            }
        }
 
-       //calls codeTemplates
+        //calls codeTemplates
         if(includeCTLs == true || isFullMirthExport == true)
         {
         	exportCodeTemplates(host);
@@ -415,17 +417,21 @@ public class channelExport
             	//if it is not a new generation (aka, SFTP restart was already in the DB), then it will add the tag
             	//added skip to exportdata if Mirth version is <3.5      
             	
-            	if(!channelNames.get(cm).equals("SFTP Restart Channel") && !channelNames.get(cm).equals("MCC- Backup Channel"))
+            	//added skipCMD check in 2.2.10 to prevent Mirth versions <3.5 from getting a rogue exportData closing tab
+            	if(skipCMD == false)
             	{
-            		channelXMLOutput += "</exportData>\n";
-            	}
-            	else if(skipCMD == false && generateAutoBackupTag == false && channelNames.get(cm).equals("MCC- Backup Channel") || skipCMD == false && generateSFTPTag == false && channelNames.get(cm).equals("SFTP Restart Channel"))
-            	{
-            		channelXMLOutput += "</exportData>\n";
-            	}
-            	else
-            	{
-            		//new channel was generated. Skipping adding the closing exportdata
+            		if(!channelNames.get(cm).equals("SFTP Restart Channel") && !channelNames.get(cm).equals("MCC- Backup Channel"))
+            		{
+            			channelXMLOutput += "</exportData>\n";
+            		}
+            		else if(skipCMD == false && generateAutoBackupTag == false && channelNames.get(cm).equals("MCC- Backup Channel") || skipCMD == false && generateSFTPTag == false && channelNames.get(cm).equals("SFTP Restart Channel"))
+            		{
+            			channelXMLOutput += "</exportData>\n";
+            		}
+            		else
+            		{
+            			//new channel was generated. Skipping adding the closing exportdata
+            		}
             	}
             }
             channelXMLOutput += "</channel>";
